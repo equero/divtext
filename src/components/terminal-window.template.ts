@@ -14,7 +14,7 @@ export function terminalBodyTemplate(): string {
         <span class="select-none shrink-0"><span class="text-primary font-bold">user@divtext</span><span class="text-fg">:</span><span class="text-secondary">~</span><span class="text-fg">$</span></span>
         <!-- A one-row textarea, so Shift+Enter can start a new line. -->
         <textarea data-role="input" rows="1"
-          class="flex-1 resize-none overflow-hidden bg-transparent border-none outline-none text-fg font-[inherit] text-[inherit] leading-[inherit] caret-primary placeholder:text-muted"
+          class="flex-1 [field-sizing:content] resize-none overflow-hidden bg-transparent border-none outline-none text-fg font-[inherit] text-[inherit] leading-[inherit] caret-primary placeholder:text-muted"
           placeholder="type a word and press enter (shift+enter: new line)" autocomplete="off" spellcheck="false"></textarea>
       </label>
 

@@ -284,7 +284,9 @@ export class TerminalWindow extends BaseWindow {
   }
 
   // Grow the prompt with its lines instead of scrolling inside it.
+  // CSS `field-sizing: content` does it natively; this is the fallback.
   private fitInput(): void {
+    if (CSS.supports("field-sizing", "content")) return;
     this.input.style.height = "auto";
     this.input.style.height = `${this.input.scrollHeight}px`;
   }
