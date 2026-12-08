@@ -189,7 +189,7 @@ function writeSaved(list: SavedDesign[]): void {
 
 /** A fresh slot id for a new terminal window. */
 export function newDesignId(): string {
-  return Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+  return crypto.randomUUID();
 }
 
 /** Designs saved in this browser, one per window, in the order they were made. */
