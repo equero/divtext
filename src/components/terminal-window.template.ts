@@ -14,7 +14,7 @@ export function terminalBodyTemplate(): string {
         <span class="select-none shrink-0"><span class="text-primary font-bold">user@divtext</span><span class="text-fg">:</span><span class="text-secondary">~</span><span class="text-fg">$</span></span>
         <!-- A one-row textarea, so Shift+Enter can start a new line. -->
         <textarea data-role="input" rows="1"
-          class="flex-1 resize-none overflow-hidden bg-transparent border-none outline-none text-fg font-[inherit] text-[inherit] leading-[inherit] caret-primary placeholder:text-muted"
+          class="flex-1 [field-sizing:content] resize-none overflow-hidden bg-transparent border-none outline-none text-fg font-[inherit] text-[inherit] leading-[inherit] caret-primary placeholder:text-muted"
           placeholder="type a word and press enter (shift+enter: new line)" autocomplete="off" spellcheck="false"></textarea>
       </label>
 
@@ -26,13 +26,13 @@ export function terminalBodyTemplate(): string {
           class="flex items-center gap-1.5 px-2 py-1 rounded-md text-[13px] text-muted border border-white/10">
           <span>Font</span>
           <select data-role="font" aria-label="Font"
-            class="bg-bar text-fg border-none outline-none text-[13px] cursor-pointer"></select>
+            class="bg-bar text-fg border-none outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary text-[13px] cursor-pointer"></select>
         </div>
         <!-- Not a <label>: it would forward the click and close the dropdown. -->
         <div class="flex items-center gap-1.5 px-2 py-1 rounded-md text-[13px] text-muted border border-white/10">
           <span>Size</span>
           <input data-role="size" type="number" aria-label="Size in px" list="divtext-sizes"
-            class="w-14 bg-bar text-fg border-none outline-none text-[13px]">
+            class="w-14 bg-bar text-fg border-none outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary text-[13px]">
           <datalist id="divtext-sizes" data-role="size-presets"></datalist>
           <span>px</span>
         </div>
@@ -41,20 +41,20 @@ export function terminalBodyTemplate(): string {
           title="Zoom the preview only; the exported code keeps its size">
           <span>View</span>
           <select data-role="view" aria-label="Preview zoom"
-            class="bg-bar text-fg border-none outline-none text-[13px] cursor-pointer"></select>
+            class="bg-bar text-fg border-none outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary text-[13px] cursor-pointer"></select>
         </div>
         <div data-role="decor" class="flex rounded-md overflow-hidden border border-white/10 text-[13px]"></div>
         <!-- Not a <label>: it would forward the click and close the dropdown. -->
         <div class="flex items-center gap-1.5 px-2 py-1 rounded-md text-[13px] text-muted border border-white/10">
           <span>Border</span>
           <select data-role="line-style" aria-label="Border line style"
-            class="bg-bar text-fg border-none outline-none text-[13px] cursor-pointer"></select>
+            class="bg-bar text-fg border-none outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary text-[13px] cursor-pointer"></select>
         </div>
         <!-- Not a <label>: it would forward the click and close the dropdown. -->
         <div data-role="shadow-tool" class="flex items-center gap-1.5 px-2 py-1 rounded-md text-[13px] text-muted border border-white/10">
           <span>Shadow</span>
           <select data-role="shadow-style" aria-label="Shadow line style"
-            class="bg-bar text-fg border-none outline-none text-[13px] cursor-pointer"></select>
+            class="bg-bar text-fg border-none outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary text-[13px] cursor-pointer"></select>
         </div>
         <label class="flex items-center gap-1.5 px-2 py-1 rounded-md text-[13px] text-muted border border-white/10 cursor-pointer">
           Color

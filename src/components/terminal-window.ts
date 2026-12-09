@@ -284,7 +284,9 @@ export class TerminalWindow extends BaseWindow {
   }
 
   // Grow the prompt with its lines instead of scrolling inside it.
+  // CSS `field-sizing: content` does it natively; this is the fallback.
   private fitInput(): void {
+    if (CSS.supports("field-sizing", "content")) return;
     this.input.style.height = "auto";
     this.input.style.height = `${this.input.scrollHeight}px`;
   }
@@ -317,14 +319,19 @@ export class TerminalWindow extends BaseWindow {
   }
 
   // Smoothly collapse the intro block the first time a word is rendered.
+  // With `interpolate-size` the browser animates from `height: auto` itself;
+  // elsewhere we measure the block and animate `max-height` instead.
   private collapseIntro(): void {
     const intro = this.querySelector<HTMLElement>('[data-role="intro"]');
     if (!intro || intro.classList.contains("hidden")) return;
+    const native = CSS.supports("interpolate-size", "allow-keywords");
+    const size = native ? "height" : "max-height";
     intro.style.overflow = "hidden";
-    intro.style.maxHeight = `${intro.scrollHeight}px`;
+    if (native) intro.style.setProperty("interpolate-size", "allow-keywords");
+    intro.style.setProperty(size, native ? "auto" : `${intro.scrollHeight}px`);
     requestAnimationFrame(() => {
-      intro.style.transition = "max-height 300ms ease, opacity 300ms ease, margin 300ms ease";
-      intro.style.maxHeight = "0";
+      intro.style.transition = `${size} 300ms ease, opacity 300ms ease, margin 300ms ease`;
+      intro.style.setProperty(size, "0");
       intro.style.opacity = "0";
       intro.style.marginBottom = "0";
     });
