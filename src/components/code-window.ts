@@ -28,11 +28,11 @@ export class CodeWindow extends BaseWindow {
     this.setTitle(`code — ${oneLine(this.word)}`);
     host.innerHTML = `
       <div class="px-5 py-4 flex flex-col gap-3 h-full min-h-0">
-        <div data-role="mode" class="flex w-max rounded-md overflow-hidden border border-white/10 text-[13px]">
+        <div data-role="mode" role="group" aria-label="Export format" class="flex w-max rounded-md overflow-hidden border border-white/10 text-[13px]">
           <button data-mode="html" type="button" class="px-3 py-1 cursor-pointer">HTML Only</button>
           <button data-mode="css" type="button" class="px-3 py-1 cursor-pointer border-l border-white/10">HTML + CSS</button>
         </div>
-        <div data-role="style" class="hidden flex w-max rounded-md overflow-hidden border border-white/10 text-[13px]">
+        <div data-role="style" role="group" aria-label="CSS class style" class="hidden flex w-max rounded-md overflow-hidden border border-white/10 text-[13px]">
           <button data-style="bem" type="button" class="px-3 py-1 cursor-pointer">BEM</button>
           <button data-style="minimal" type="button" class="px-3 py-1 cursor-pointer border-l border-white/10">Minimal</button>
         </div>
@@ -126,6 +126,7 @@ export class CodeWindow extends BaseWindow {
       button.classList.toggle("bg-primary", active);
       button.classList.toggle("text-black", active);
       button.classList.toggle("text-muted", !active);
+      button.setAttribute("aria-pressed", String(active));
     }
   }
 
@@ -147,6 +148,7 @@ export class CodeWindow extends BaseWindow {
       button.classList.toggle("bg-primary", active);
       button.classList.toggle("text-black", active);
       button.classList.toggle("text-muted", !active);
+      button.setAttribute("aria-pressed", String(active));
     }
   }
 
